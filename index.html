@@ -4,74 +4,105 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Everest Games</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <style>
   body {
     margin: 0;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     background-color: #000;
     color: #FFD700;
   }
+
   header {
     text-align: center;
     padding: 30px 10px;
     font-size: 3em;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 2px;
+    color: #FFD700;
+    text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.6);
     animation: glow 2s ease-in-out infinite alternate;
   }
-  header span { font-size: 0.7em; vertical-align: middle; }
+
   @keyframes glow {
-    0% { text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 20px #FFD700; }
-    100% { text-shadow: 0 0 20px #FFD700, 0 0 30px #FFD700, 0 0 40px #FFD700; }
+    from { text-shadow: 0 0 5px #FFD700; }
+    to { text-shadow: 0 0 20px #FFD700; }
   }
-  .search-bar { text-align: center; margin-bottom: 30px; }
+
+  .search-bar {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
   .search-bar input {
     padding: 10px;
     width: 80%;
-    max-width: 400px;
-    border-radius: 5px;
-    border: none;
+    max-width: 500px;
     font-size: 1em;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background-color: #111;
+    color: #FFD700;
   }
-  .section-title { text-align: center; font-size: 2em; margin: 40px 0 20px 0; animation: glow 2s ease-in-out infinite alternate; }
-  .games-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+
+  #allGames {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
-    padding: 0 20px 50px 20px;
-    justify-items: center;
+    padding: 20px;
   }
+
   .game-card {
     background-color: #111;
     border: 2px solid #FFD700;
-    border-radius: 10px;
-    overflow: hidden;
+    border-radius: 12px;
+    width: 200px;
     text-align: center;
-    transition: transform 0.3s;
+    padding: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
   }
-  .game-card:hover { transform: scale(1.05) rotate(-1deg); }
-  .game-card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s; }
-  .game-card:hover img { transform: scale(1.1); }
-  .game-card h3 { font-size: 1.1em; margin: 10px 0; color: #FFD700; }
-  .game-card .price { font-size: 1em; margin-bottom: 10px; color: #FFD700; }
-  .game-card .buy-btn {
-    display: inline-block;
+
+  .game-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #FFD700;
+  }
+
+  .game-card img {
+    width: 100%;
+    border-radius: 8px;
     margin-bottom: 10px;
+  }
+
+  .game-card h3 {
+    margin: 5px 0;
+    font-size: 1.1em;
+  }
+
+  .price {
+    font-weight: 700;
+    margin: 5px 0;
+  }
+
+  .buy-btn {
+    display: inline-block;
     padding: 8px 12px;
+    margin-top: 5px;
     background-color: #FFD700;
     color: #000;
     font-weight: bold;
+    border-radius: 6px;
     text-decoration: none;
-    border-radius: 5px;
     transition: background 0.3s;
   }
-  .game-card .buy-btn:hover { background-color: #e6c200; }
+
+  .buy-btn:hover {
+    background-color: #e6c200;
+  }
+
   footer {
     text-align: center;
     padding: 20px;
-    font-size: 1.2em;
-    color: #FFD700;
     border-top: 1px solid #FFD700;
     margin-top: 40px;
   }
@@ -85,176 +116,36 @@
   <input type="text" id="searchInput" placeholder="Busque seu jogo...">
 </div>
 
-<div class="section-title">Tendência</div>
-<div class="games-container" id="trendingGames"></div>
+<div id="allGames"></div>
 
-<div class="section-title">Mais Vendidos</div>
-<div class="games-container" id="bestSellingGames"></div>
-
-<div class="section-title">Todos os Jogos</div>
-<div class="games-container" id="allGames"></div>
-
-<footer>Não achou o seu jogo? Nos chame e diga qual jogo você quer!</footer>
+<footer>
+  Não achou o seu jogo? Nos chame e diga qual jogo você quer!
+</footer>
 
 <script>
-const games = [
+  const games = [];
+  // Aqui vamos adicionar os arrays com todos os jogos (PARTE 2, 3, 4...) depois
+</script>
+
+</body>
+</html>
+const gamesPart2 = [
   {name: "Age of Empires II: Definitive Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/813780/library_600x900.jpg"},
   {name: "ARK: Survival Ascended", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/346110/library_600x900.jpg"},
   {name: "Assetto Corsa", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/244210/library_600x900.jpg"},
-  {name: "Balatro", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1234560/library_600x900.jpg"},
+  {name: "Balatro", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1819470/library_600x900.jpg"},
   {name: "Baldur's Gate 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_600x900.jpg"},
-  {name: "Baldur's Gate II: Enhanced Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/4950/library_600x900.jpg"},
-  {name: "Baldur's Gate: Dark Alliance", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/6500/library_600x900.jpg"},
+  {name: "Baldur's Gate II: Enhanced Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/236150/library_600x900.jpg"},
+  {name: "Baldur's Gate: Dark Alliance", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1343010/library_600x900.jpg"},
   {name: "Baldur's Gate: Enhanced Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/228280/library_600x900.jpg"},
   {name: "BeamNG.drive", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/284160/library_600x900.jpg"},
   {name: "Borderlands 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/397540/library_600x900.jpg"}
 ];
-const moreGames = [
-  {name: "Cities: Skylines II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2522280/library_600x900.jpg"},
-  {name: "Clair Obscur: Expedition 33", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1409500/library_600x900.jpg"},
-  {name: "Contraband Police", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551000/library_600x900.jpg"},
-  {name: "Crime Scene Cleaner", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1037200/library_600x900.jpg"},
-  {name: "Crusader Kings III", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1158310/library_600x900.jpg"},
-  {name: "Cyberpunk 2077", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg"},
-  {name: "DARK SOULS™️ II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/335300/library_600x900.jpg"},
-  {name: "DARK SOULS™️ III", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg"},
-  {name: "DARK SOULS™️: REMASTERED", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/570940/library_600x900.jpg"},
-  {name: "DAVE THE DIVER", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1645220/library_600x900.jpg"}
-];
 
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames);
-const moreGames3 = [
-  {name: "Days Gone", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1004180/library_600x900.jpg"},
-  {name: "Dead Cells", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/library_600x900.jpg"},
-  {name: "Devil May Cry 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/601150/library_600x900.jpg"},
-  {name: "Dragon Ball Sparking ZERO", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/599500/library_600x900.jpg"},
-  {name: "DYNASTY WARRIORS 9 Empires", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1539340/library_600x900.jpg"},
-  {name: "DYNASTY WARRIORS: ORIGINS", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1346250/library_600x900.jpg"},
-  {name: "Dying Light", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/239140/library_600x900.jpg"},
-  {name: "Dying Light 2 Stay Human: Reloaded Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/5343800/library_600x900.jpg"},
-  {name: "Elden Ring", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg"},
-  {name: "Elden Ring Nightreign", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg"}
-];
+// Adiciona os jogos ao array principal
+games.push(...gamesPart2);
 
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames3);
-const moreGames4 = [
-  {name: "Enshrouded", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1971200/library_600x900.jpg"},
-  {name: "Euro Truck Simulator 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/227300/library_600x900.jpg"},
-  {name: "Evil West", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1751100/library_600x900.jpg"},
-  {name: "Factorio", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/library_600x900.jpg"},
-  {name: "Farming Simulator 22", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1248130/library_600x900.jpg"},
-  {name: "Farming Simulator 25", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2000000/library_600x900.jpg"},
-  {name: "Fallout 4", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/377160/library_600x900.jpg"},
-  {name: "FINAL FANTASY VII REBIRTH", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2150000/library_600x900.jpg"},
-  {name: "FINAL FANTASY VII REMAKE INTERGRADE", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1781690/library_600x900.jpg"},
-  {name: "FINAL FANTASY XVI", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1512380/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames4);
-const moreGames5 = [
-  {name: "Forza Horizon 4", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1293830/library_600x900.jpg"},
-  {name: "Forza Horizon 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/library_600x900.jpg"},
-  {name: "Forza Horizon 6", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/3000000/library_600x900.jpg"},
-  {name: "Ghost of Tsushima", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg"},
-  {name: "Ghostwire: Tokyo", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2118200/library_600x900.jpg"},
-  {name: "God of War", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg"},
-  {name: "God of War Ragnarök", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2000000/library_600x900.jpg"},
-  {name: "Hollow Knight", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/library_600x900.jpg"},
-  {name: "Inzoi", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1600000/library_600x900.jpg"},
-  {name: "It Takes Two", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames5);
-const moreGames6 = [
-  {name: "Kingdom Come: Deliverance", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/379430/library_600x900.jpg"},
-  {name: "Kingdom Come: Deliverance II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1945200/library_600x900.jpg"},
-  {name: "Lies of P", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1809400/library_600x900.jpg"},
-  {name: "Marvel's Spider-Man 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2222222/library_600x900.jpg"},
-  {name: "Marvel’s Spider-Man Remastered", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1481030/library_600x900.jpg"},
-  {name: "Marvel’s Spider-Man: Miles Morales", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2122860/library_600x900.jpg"},
-  {name: "Melvor Idle", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/902300/library_600x900.jpg"},
-  {name: "Monster Hunter: World", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/582010/library_600x900.jpg"},
-  {name: "Mortal Kombat 11", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg"},
-  {name: "Mount & Blade II: Bannerlord", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/261550/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames6);
-const moreGames7 = [
-  {name: "No Man's Sky", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/library_600x900.jpg"},
-  {name: "Oxygen Not Included", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/457140/library_600x900.jpg"},
-  {name: "Palworld", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1790540/library_600x900.jpg"},
-  {name: "PAYDAY 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/218620/library_600x900.jpg"},
-  {name: "Plants vs. Zombies GOTY Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/3590/library_600x900.jpg"},
-  {name: "Project Zomboid", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/108600/library_600x900.jpg"},
-  {name: "Raft", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg"},
-  {name: "Red Dead Redemption 1", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12120/library_600x900.jpg"},
-  {name: "Red Dead Redemption 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg"},
-  {name: "Resident Evil 0", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/883640/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames7);
-const moreGames8 = [
-  {name: "Resident Evil 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg"},
-  {name: "Resident Evil 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg"},
-  {name: "Resident Evil 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/21690/library_600x900.jpg"},
-  {name: "Resident Evil 6", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/21690/library_600x900.jpg"},
-  {name: "Resident Evil 7 Biohazard", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg"},
-  {name: "Resident Evil Village", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg"},
-  {name: "Rise of the Tomb Raider™️", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/391220/library_600x900.jpg"},
-  {name: "RimWorld", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/294100/library_600x900.jpg"},
-  {name: "ROMANCE OF THE THREE KINGDOMS 8 REMAKE", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1234567/library_600x900.jpg"},
-  {name: "Satisfactory", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/526870/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames8);
-const moreGames9 = [
-  {name: "Sekiro™️: Shadows Die Twice - GOTY Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg"},
-  {name: "Shadow of the Tomb Raider: Definitive Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/750920/library_600x900.jpg"},
-  {name: "Shin chan: Shiro and the Coal Town", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1654320/library_600x900.jpg"},
-  {name: "Sid Meier's Civilization®️ V", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/8930/library_600x900.jpg"},
-  {name: "Slay the Spire", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/library_600x900.jpg"},
-  {name: "Sons of the Forest", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1326470/library_600x900.jpg"},
-  {name: "Soulmask", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1723450/library_600x900.jpg"},
-  {name: "Split Fiction", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1860000/library_600x900.jpg"},
-  {name: "Stardew Valley", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900.jpg"},
-  {name: "Stellaris", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/281990/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames9);
-const moreGames10 = [
-  {name: "Storage Hunter Simulator", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1425630/library_600x900.jpg"},
-  {name: "Sultan's Game", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1678900/library_600x900.jpg"},
-  {name: "Tainted Grail: The Fall of Avalon", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1033970/library_600x900.jpg"},
-  {name: "Tekken 8", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1348590/library_600x900.jpg"},
-  {name: "Terraria", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/library_600x900.jpg"},
-  {name: "The Binding of Isaac: Rebirth", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/250900/library_600x900.jpg"},
-  {name: "The Elder Scrolls V: Skyrim Special Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/library_600x900.jpg"},
-  {name: "The Last of Us™️ Part I", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1980120/library_600x900.jpg"},
-  {name: "The Last of Us™️ Parte II Remastered", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1973850/library_600x900.jpg"},
-  {name: "The Planet Crafter", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1425630/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames10);
-const moreGames11 = [
-  {name: "The Witcher 3: Wild Hunt", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg"},
-  {name: "Transport Fever 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1066780/library_600x900.jpg"},
-  {name: "V Rising", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1604030/library_600x900.jpg"},
-  {name: "Victoria 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/529340/library_600x900.jpg"},
-  {name: "Wallpaper Engine", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/library_600x900.jpg"}
-];
-
-// Adiciona os jogos novos ao array principal
-games.push(...moreGames11);
-// Renderização dos jogos
+// Renderiza os jogos
 function renderGames(filter = "") {
   const container = document.getElementById("allGames");
   container.innerHTML = "";
@@ -279,26 +170,215 @@ renderGames();
 document.getElementById("searchInput").addEventListener("input", (e) => {
   renderGames(e.target.value);
 });
+const gamesPart3 = [
+  {name: "Cities: Skylines", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/255710/library_600x900.jpg"},
+  {name: "Cities: Skylines II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1363850/library_600x900.jpg"},
+  {name: "Clair Obscur: Expedition 33", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1845600/library_600x900.jpg"},
+  {name: "Contraband Police", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1620420/library_600x900.jpg"},
+  {name: "Crime Scene Cleaner", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1355120/library_600x900.jpg"},
+  {name: "Crusader Kings III", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1158310/library_600x900.jpg"},
+  {name: "Cyberpunk 2077", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg"},
+  {name: "DARK SOULS™️ II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/335300/library_600x900.jpg"},
+  {name: "DARK SOULS™️ III", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg"},
+  {name: "DARK SOULS™️: REMASTERED", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/570940/library_600x900.jpg"}
+];
 
-// Também renderiza tendência e mais vendidos (exemplo: primeiros 10 e 10 seguintes)
-function renderSection(id, start, end) {
-  const container = document.getElementById(id);
-  container.innerHTML = "";
-  const sectionGames = games.slice(start, end);
-  sectionGames.forEach(game => {
-    const card = document.createElement("div");
-    card.className = "game-card";
-    card.innerHTML = `
-      <img src="${game.img}" alt="${game.name}">
-      <h3>${game.name}</h3>
-      <div class="price">R$ 19,90</div>
-      <a class="buy-btn" href="https://wa.me/5562982553620?text=Quero%20comprar%20o%20jogo%20${encodeURIComponent(game.name)}" target="_blank">Comprar</a>
-    `;
-    container.appendChild(card);
+// Adiciona os jogos ao array principal
+games.push(...gamesPart3);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart4 = [
+  {name: "DAVE THE DIVER", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1748180/library_600x900.jpg"},
+  {name: "Days Gone", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1190460/library_600x900.jpg"},
+  {name: "Dead Cells", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/588650/library_600x900.jpg"},
+  {name: "Devil May Cry 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/601150/library_600x900.jpg"},
+  {name: "Dragon Ball Sparking ZERO", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1234567/library_600x900.jpg"},
+  {name: "DYNASTY WARRIORS 9 Empires", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1256640/library_600x900.jpg"},
+  {name: "DYNASTY WARRIORS: ORIGINS", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1342320/library_600x900.jpg"},
+  {name: "Dying Light", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/239140/library_600x900.jpg"},
+  {name: "Dying Light 2 Stay Human: Reloaded Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/534380/library_600x900.jpg"},
+  {name: "Elden Ring", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart4);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart5 = [
+  {name: "Elden Ring Nightreign", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1894340/library_600x900.jpg"},
+  {name: "Enshrouded", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1703450/library_600x900.jpg"},
+  {name: "Euro Truck Simulator 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/227300/library_600x900.jpg"},
+  {name: "Evil West", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1811260/library_600x900.jpg"},
+  {name: "Factorio", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/427520/library_600x900.jpg"},
+  {name: "Farming Simulator 22", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1248130/library_600x900.jpg"},
+  {name: "Farming Simulator 25", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1885670/library_600x900.jpg"},
+  {name: "Fallout 4", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/377160/library_600x900.jpg"},
+  {name: "FINAL FANTASY VII REBIRTH", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2259810/library_600x900.jpg"},
+  {name: "FINAL FANTASY VII REMAKE INTERGRADE", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart5);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart6 = [
+  {name: "FINAL FANTASY XVI", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1622070/library_600x900.jpg"},
+  {name: "Forza Horizon 4", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1293830/library_600x900.jpg"},
+  {name: "Forza Horizon 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1551360/library_600x900.jpg"},
+  {name: "Ghost of Tsushima", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/library_600x900.jpg"},
+  {name: "Ghostwire: Tokyo", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2118200/library_600x900.jpg"},
+  {name: "God of War", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg"},
+  {name: "God of War Ragnarök", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1873470/library_600x900.jpg"},
+  {name: "Hollow Knight", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/library_600x900.jpg"},
+  {name: "Inzoi", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1752300/library_600x900.jpg"},
+  {name: "It Takes Two", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart6);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart7 = [
+  {name: "Kingdom Come: Deliverance", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/379430/library_600x900.jpg"},
+  {name: "Kingdom Come: Deliverance II", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1847200/library_600x900.jpg"},
+  {name: "Lies of P", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1686930/library_600x900.jpg"},
+  {name: "Marvel's Spider-Man 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/2152000/library_600x900.jpg"},
+  {name: "Marvel’s Spider-Man Remastered", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1827000/library_600x900.jpg"},
+  {name: "Marvel’s Spider-Man: Miles Morales", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1841230/library_600x900.jpg"},
+  {name: "Melvor Idle", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1289770/library_600x900.jpg"},
+  {name: "Monster Hunter: World", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/582010/library_600x900.jpg"},
+  {name: "Mortal Kombat 11", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/976310/library_600x900.jpg"},
+  {name: "Mount & Blade II: Bannerlord", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/261550/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart7);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart8 = [
+  {name: "No Man's Sky", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/library_600x900.jpg"},
+  {name: "Oxygen Not Included", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/457140/library_600x900.jpg"},
+  {name: "Palworld", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1735400/library_600x900.jpg"},
+  {name: "PAYDAY 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/218620/library_600x900.jpg"},
+  {name: "Plants vs. Zombies GOTY Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/3590/library_600x900.jpg"},
+  {name: "Project Zomboid", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/108600/library_600x900.jpg"},
+  {name: "Raft", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/648800/library_600x900.jpg"},
+  {name: "Red Dead Redemption 1", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/12120/library_600x900.jpg"},
+  {name: "Red Dead Redemption 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg"},
+  {name: "Resident Evil 0", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/739860/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart8);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart9 = [
+  {name: "Resident Evil 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/883710/library_600x900.jpg"},
+  {name: "Resident Evil 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/952060/library_600x900.jpg"},
+  {name: "Resident Evil 5", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/21690/library_600x900.jpg"},
+  {name: "Resident Evil 6", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/21690/library_600x900.jpg"},
+  {name: "Resident Evil 7 Biohazard", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/418370/library_600x900.jpg"},
+  {name: "Resident Evil Village", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1196590/library_600x900.jpg"},
+  {name: "Rise of the Tomb Raider™️", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/265910/library_600x900.jpg"},
+  {name: "RimWorld", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/294100/library_600x900.jpg"},
+  {name: "ROMANCE OF THE THREE KINGDOMS 8 REMAKE", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1743660/library_600x900.jpg"},
+  {name: "Satisfactory", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/526870/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart9);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart10 = [
+  {name: "Sekiro™️: Shadows Die Twice - GOTY Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg"},
+  {name: "Shadow of the Tomb Raider: Definitive Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/750920/library_600x900.jpg"},
+  {name: "Shin chan: Shiro and the Coal Town", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1556760/library_600x900.jpg"},
+  {name: "Sid Meier's Civilization®️ V", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/8930/library_600x900.jpg"},
+  {name: "Slay the Spire", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/library_600x900.jpg"},
+  {name: "Sons of the Forest", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1248130/library_600x900.jpg"},
+  {name: "Soulmask", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1667420/library_600x900.jpg"},
+  {name: "Split Fiction", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1724180/library_600x900.jpg"},
+  {name: "Stardew Valley", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900.jpg"},
+  {name: "Stellaris", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/281990/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart10);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart11 = [
+  {name: "Storage Hunter Simulator", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1595460/library_600x900.jpg"},
+  {name: "Sultan's Game", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1888900/library_600x900.jpg"},
+  {name: "Tainted Grail: The Fall of Avalon", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1285800/library_600x900.jpg"},
+  {name: "Tekken 8", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1937990/library_600x900.jpg"},
+  {name: "Terraria", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/library_600x900.jpg"},
+  {name: "The Binding of Isaac: Rebirth", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/250900/library_600x900.jpg"},
+  {name: "The Elder Scrolls V: Skyrim Special Edition", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/489830/library_600x900.jpg"},
+  {name: "The Last of Us™️ Part I", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1979890/library_600x900.jpg"},
+  {name: "The Last of Us™️ Parte II Remastered", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1957030/library_600x900.jpg"},
+  {name: "The Planet Crafter", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1638410/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart11);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+const gamesPart12 = [
+  {name: "The Witcher 3: Wild Hunt", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg"},
+  {name: "Transport Fever 2", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1166000/library_600x900.jpg"},
+  {name: "V Rising", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/1604030/library_600x900.jpg"},
+  {name: "Victoria 3", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/529340/library_600x900.jpg"},
+  {name: "Wallpaper Engine", img: "https://cdn.cloudflare.steamstatic.com/steam/apps/431960/library_600x900.jpg"}
+];
+
+// Adiciona os jogos ao array principal
+games.push(...gamesPart12);
+
+// Re-renderiza os jogos após adicionar novos
+renderGames();
+<header>Everest Games 🎮</header>
+
+<div id="searchContainer">
+  <input type="text" id="searchInput" placeholder="Busque seu jogo...">
+</div>
+
+<div id="allGames"></div>
+
+<footer>Não achou o seu jogo? Nós chame e diga qual jogo você quer!</footer>
+
+<script>
+  // Função para renderizar os jogos
+  function renderGames(filter = "") {
+    const container = document.getElementById("allGames");
+    container.innerHTML = "";
+    const filtered = games.filter(game => game.name.toLowerCase().includes(filter.toLowerCase()));
+    filtered.forEach(game => {
+      const card = document.createElement("div");
+      card.className = "game-card";
+      card.innerHTML = `
+        <img src="${game.img}" alt="${game.name}">
+        <h3>${game.name}</h3>
+        <div class="price">R$ 19,90</div>
+        <a class="buy-btn" href="https://wa.me/5562982553620?text=Quero%20comprar%20o%20jogo%20${encodeURIComponent(game.name)}" target="_blank">Comprar</a>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Inicializa todos os jogos
+  renderGames();
+
+  // Barra de pesquisa
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    renderGames(e.target.value);
   });
-}
-
-// Exemplo: Tendência (primeiros 10 jogos)
-renderSection("trendingGames", 0, 10);
-// Mais vendidos (próximos 10 jogos)
-renderSection("bestSellingGames", 10, 20);
+</script>
